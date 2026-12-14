@@ -1,0 +1,16 @@
+# Carpeta local de Terraform
+.terraform/
+
+# Estado y planes (pueden contener datos sensibles)
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+
+# Valores locales y llaves
+*.tfvars
+*.pem
+id_rsa*
+
+# .terraform.lock.hcl SI se sube: fija la version exacta del proveedor
