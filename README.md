@@ -27,14 +27,15 @@ Crea una VM Linux (Ubuntu Server 24.04 LTS) con Apache instalado automaticamente
 - Una suscripcion de Azure activa
 - Una llave SSH RSA en `~/.ssh/id_rsa.pub`
 
-## Uso (PowerShell)
+## Uso (macOS o Linux)
 
-```powershell
+```bash
 # Solo si no existe la llave SSH
-ssh-keygen -t rsa -b 4096 -f "$HOME\.ssh\id_rsa"
+mkdir -p ~/.ssh
+[ -f ~/.ssh/id_rsa.pub ] || ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa
 
 az login
-$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
 
 terraform init
 terraform fmt -check
@@ -43,13 +44,13 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-En Linux o macOS la suscripcion se define con `export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)`.
+En Windows (PowerShell) la suscripcion se define con `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)`.
 
 Al terminar, Terraform imprime `ip_publica`. Espere de 1 a 3 minutos a que termine la instalacion y abra `http://<ip_publica>`.
 
 Para eliminar todo y evitar costos:
 
-```powershell
+```bash
 terraform destroy
 ```
 
@@ -57,7 +58,7 @@ terraform destroy
 
 Algunas suscripciones (por ejemplo, Azure for Students) restringen regiones o el tamano Standard_B1s (errores `SkuNotAvailable`, `NotAvailableForSubscription` o `RequestDisallowedByAzure`). No hace falta cambiar el codigo:
 
-```powershell
+```bash
 terraform apply -var="azure_region=eastus2" -var="tamano_vm=Standard_B2ats_v2"
 ```
 
